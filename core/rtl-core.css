@@ -1,0 +1,140 @@
+/*
+ * rtl-core.css — client-agnostic Persian/RTL core.
+ *
+ * This file knows nothing about any specific AI client. It styles elements
+ * that rtl-core.js has tagged:
+ *
+ *   [data-rtl-dir="rtl"]   a message/composer whose first strong character
+ *                          is RTL (Persian/Arabic/Hebrew/…)
+ *   [data-rtl-dir="ltr"]   the same, for LTR text
+ *   [data-rtl-ui="rtl"]    a short UI string (sidebar, menu, title)
+ *
+ * Which elements get tagged is decided by an adapter (see ../adapters/).
+ * The bundled Vazirmatn fonts live in ../patch/fonts/ and are reused here so
+ * the repository ships exactly one copy of them. If you copy this core into
+ * another project, copy the fonts next to it and adjust the URLs below.
+ */
+
+@font-face {
+  font-family: "RTL Core Vazir";
+  src: url("../patch/fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891,
+    U+0898-08E1, U+08E3-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "RTL Core Vazir";
+  src: url("../patch/fonts/Vazirmatn-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891,
+    U+0898-08E1, U+08E3-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "RTL Core Vazir";
+  src: url("../patch/fonts/Vazirmatn-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891,
+    U+0898-08E1, U+08E3-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "RTL Core Vazir";
+  src: url("../patch/fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891,
+    U+0898-08E1, U+08E3-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:root {
+  /* Adapters may override --rtl-core-font to put the client's own UI font
+     first, so Latin glyphs keep the client's look and only Persian glyphs
+     fall through to Vazirmatn (the unicode-range above guarantees that). */
+  --rtl-core-font: "RTL Core Vazir", Vazirmatn, Vazir, Tahoma, "Segoe UI",
+    system-ui, sans-serif;
+  --rtl-core-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* --- Messages ---------------------------------------------------------- */
+
+[data-rtl-dir="rtl"],
+[data-rtl-dir="rtl"] :where(p, li, h1, h2, h3, h4, h5, h6, blockquote, dt, dd, td, th) {
+  direction: rtl;
+  /* plaintext: each paragraph derives its base direction from its own first
+     strong character, so an English word or sentence inside Persian prose
+     neither jumps position nor throws its punctuation to the wrong side. */
+  unicode-bidi: plaintext;
+  text-align: right;
+  font-family: var(--rtl-core-font);
+  line-height: 1.75;
+}
+
+[data-rtl-dir="ltr"],
+[data-rtl-dir="ltr"] :where(p, li, h1, h2, h3, h4, h5, h6, blockquote, dt, dd, td, th) {
+  unicode-bidi: plaintext;
+  font-family: var(--rtl-core-font);
+}
+
+[data-rtl-dir="rtl"] :where(ul, ol) {
+  padding-left: 0;
+  padding-right: 24px;
+}
+
+[data-rtl-dir="rtl"] :where(blockquote) {
+  padding-left: 0;
+  padding-right: 12px;
+  border-left: 0;
+  border-right: 3px solid currentColor;
+}
+
+/* Code/terminal/diff islands stay LTR, monospace and isolated, even inside
+   an RTL message. */
+[data-rtl-dir] :where(
+    pre,
+    code,
+    kbd,
+    samp,
+    .xterm,
+    .xterm *,
+    .cm-editor,
+    .cm-editor *,
+    .monaco-editor,
+    .monaco-editor *
+  ) {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  font-family: var(--rtl-core-mono);
+}
+
+/* --- Composer ---------------------------------------------------------- */
+
+[data-rtl-composer] {
+  unicode-bidi: plaintext;
+  font-family: var(--rtl-core-font);
+}
+
+[data-rtl-composer][data-rtl-dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[data-rtl-composer][data-rtl-dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+/* --- Short UI strings --------------------------------------------------- */
+
+[data-rtl-ui="rtl"] {
+  direction: rtl;
+  unicode-bidi: plaintext;
+  text-align: right;
+  font-family: var(--rtl-core-font);
+}

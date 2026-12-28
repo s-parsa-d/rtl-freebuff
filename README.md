@@ -25,6 +25,16 @@ to `index.html`; no file that belongs to the app is rewritten.
 
 See [`docs/TECHNICAL.md`](docs/TECHNICAL.md) for implementation details.
 
+## Other AI clients
+
+The same fix now exists as a client-agnostic core plus per-client adapters,
+so any AI chat client with a web or Electron UI can get Persian/RTL support
+the same way: [`core/`](core/) holds the shared CSS/JS, and
+[`adapters/`](adapters/) holds the targeting for Freebuff, Muse (web), and a
+generic template for other clients. See
+[`docs/ADAPTERS.md`](docs/ADAPTERS.md). The shipped Freebuff patch below is
+unchanged.
+
 ## Quick start
 
 ```bash
